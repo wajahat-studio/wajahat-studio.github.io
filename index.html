@@ -118,6 +118,9 @@
 
   footer{margin-top:80px;background:linear-gradient(160deg,#1A1240,var(--bg));border-top:1px solid var(--line);padding:56px 0;text-align:center}
   footer p{color:var(--muted);margin:6px auto 20px;max-width:520px}
+  .toast{position:fixed;left:50%;top:78px;transform:translate(-50%,-14px);background:var(--card);border:1px solid var(--amber);color:var(--text);padding:14px 22px;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30;text-align:center;max-width:92vw}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast b{display:block;color:var(--amber)}
   footer small{display:block;margin-top:26px;color:var(--muted)}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -220,9 +223,11 @@
     <p>Like what you see? Tell me what you need, whether it’s reels, motion graphics or designs, and I’ll get back to you.</p>
     <a class="btn" id="mailBtn" href="#contact">Email me</a>
     <a class="btn ghost" id="liBtn" href="#contact" target="_blank" rel="noopener">LinkedIn</a>
-    <small>© Syed Wajahat Ahmed Jafri</small>
+    <small>© Wajahat Studio</small>
   </div>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <dialog id="dlg" aria-label="Video player">
   <div class="bar"><span id="dlgTitle"></span><button class="x" id="dlgClose" type="button">Close</button></div>
@@ -233,7 +238,22 @@
 (function(){
   (function(){
     var mb=document.getElementById('mailBtn'),lb=document.getElementById('liBtn');
-    if(CONTACT_EMAIL.indexOf('YOUR_')===0){mb.style.display='none';}else{mb.href='mailto:'+CONTACT_EMAIL;}
+    var toast=document.getElementById('toast'),tt=null;
+    function show(copied){
+      toast.textContent='';
+      var h=document.createElement('b');h.textContent=copied?'Email copied!':'My email';
+      toast.appendChild(h);toast.appendChild(document.createTextNode(CONTACT_EMAIL));
+      toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show');},4000);
+    }
+    if(CONTACT_EMAIL.indexOf('YOUR_')===0){mb.style.display='none';}
+    else{
+      mb.href='#contact';
+      mb.addEventListener('click',function(e){
+        e.preventDefault();
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(CONTACT_EMAIL).then(function(){show(true);},function(){show(false);});}
+        else{var t=document.createElement('textarea');t.value=CONTACT_EMAIL;document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(x){}t.remove();show(ok);}
+      });
+    }
     if(CONTACT_LINKEDIN.indexOf('https://')!==0){lb.style.display='none';}else{lb.href=CONTACT_LINKEDIN;}
   })();
 
