@@ -40,8 +40,12 @@
   nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:.95rem}
   nav a{text-decoration:none;color:var(--muted)}
   nav a:hover{color:var(--text)}
-  nav a.cta{color:#1A1000;background:var(--amber);padding:7px 16px;border-radius:10px;font-weight:700}
-  @media(max-width:700px){nav ul{gap:14px;font-size:.88rem}nav ul li.hide-m{display:none}}
+  nav a.cta{color:#1A1000;background:var(--amber);padding:10px 18px;border-radius:10px;font-weight:700}
+  nav b{white-space:nowrap}
+  nav ul{flex-wrap:nowrap}
+  nav a.cta{white-space:nowrap}
+  @media(max-width:700px){nav ul{gap:14px;font-size:.9rem}nav ul li.hide-m{display:none}}
+  @media(max-width:560px){nav ul li:not(:last-child){display:none}nav a.cta{padding:10px 16px}}
 
   .hero{background:radial-gradient(800px 420px at 20% 0%,rgba(139,92,246,.24),transparent 70%);padding:64px 0 70px}
   .hero .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:40px;align-items:center}
@@ -61,7 +65,7 @@
   h2{font:800 clamp(1.6rem,4vw,2.3rem)/1.15 'Sora',sans-serif;margin:0 0 10px;letter-spacing:-.01em}
   .lead{color:var(--muted);max-width:640px;margin:0 0 30px}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
   .card h3{font:700 1.1rem 'Sora',sans-serif;margin:0 0 8px}
   .card p{margin:0;color:var(--muted)}
@@ -78,7 +82,7 @@
   .vgrid.extra{margin-top:16px}
   @media(max-width:760px){.vgrid.long{grid-template-columns:1fr 1fr}.vgrid.short{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:480px){.vgrid.long{grid-template-columns:1fr}}
-  .vid{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;display:block;width:100%}
+  .vid{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;display:block;width:100%;height:100%}
   .vid:hover{border-color:var(--violet)}
   .thumb{position:relative;aspect-ratio:16/9;background:#000}
   .short .thumb{aspect-ratio:9/16}
@@ -103,7 +107,7 @@
 
   dialog{width:min(900px,94vw);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--bg2);color:var(--text)}
   dialog.short{width:min(94vw,calc((100vh - 110px)*.5625),420px)}
-  dialog.mailpop{position:relative;width:min(420px,92vw);padding:30px 24px 26px;text-align:center}
+  dialog.mailpop{width:min(420px,92vw);padding:30px 24px 26px;text-align:center}
   .mailpop h3{font:800 1.4rem 'Sora',sans-serif;margin:0 0 6px}
   .mailpop p{margin:0;color:var(--muted)}
   .round-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}
@@ -112,6 +116,7 @@
   .mailrow span{font-weight:700;overflow-wrap:anywhere}
   .copyic{flex:none;width:40px;height:40px;border-radius:10px;border:0;background:var(--amber);color:#1A1000;display:grid;place-items:center;padding:0}
   .copyic:hover{filter:brightness(1.08)}
+  @media(max-width:420px){dialog.mailpop{padding:30px 14px 22px}.mailrow{padding:8px 10px;gap:8px}.mailrow span{font-size:.88rem;overflow-wrap:normal}}
   .copied{min-height:1.5em;margin-top:10px;color:var(--amber);font-weight:700}
   dialog::backdrop{background:rgba(5,3,15,.8)}
   dialog .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px}
@@ -120,7 +125,7 @@
   dialog .player{border-radius:0;border:0}
   dialog.short .player{padding-top:177.78%}
 
-  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:18px}
   .gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
   .gallery img{border-radius:10px;width:100%}
   .gallery.pack figure{background:var(--bg2);display:grid;place-items:center}
