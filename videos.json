@@ -167,7 +167,7 @@
     {
      "id": "_N1aCxhWBps",
      "title": "Don't Text Me at Midnight 🥀 (Dark R&B for New Year's Eve)",
-     "published": "2026-12-27T12:07:14+00:00",
+     "published": "2026-12-28T18:45:08+00:00",
      "short": false
     },
     {
@@ -317,6 +317,12 @@
    ],
    "shorts": [
     {
+     "id": "TCuAvxnSmX8",
+     "title": "The Enemy Shot Thousands of Arrows at Men Made of Straw 🏹",
+     "published": "2026-12-28T18:00:00+00:00",
+     "short": true
+    },
+    {
      "id": "JL4nYpXsuLg",
      "title": "A Dead Man Fooled Hitler: The Officer Who Never Existed",
      "published": "2026-12-27T18:15:20+00:00",
@@ -398,12 +404,6 @@
      "id": "0QP5ppV3BKs",
      "title": "This WW2 Tank Was Full of AIR 🎈 The Ghost Army",
      "published": "2026-12-05T18:00:40+00:00",
-     "short": true
-    },
-    {
-     "id": "BvfdsMlVac4",
-     "title": "A General Surrounded an Entire Army. Then He Was Surrounded Too",
-     "published": "2026-12-04T22:48:54+00:00",
      "short": true
     }
    ]
